@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #050505;
+    --foreground: #ffffff;
+    --panel: #0a0a0a;
+    --panel-border: rgba(255, 255, 255, 0.06);
+    --accent-cyan: #06b6d4;
+    --accent-green: #22c55e;
+    --accent-purple: #8b5cf6;
+    --font-sans: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  body {
+    @apply bg-[#050505] text-white font-sans antialiased min-h-screen selection:bg-cyan-500/30;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.25);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(128, 128, 128, 0.45);
+  }
+}
+
+@layer components {
+  .studio-panel {
+    @apply bg-[#0a0a0a] border border-white/10 rounded-xl p-4 lg:p-6;
+  }
+
+  .studio-panel-strong {
+    @apply bg-[#0a0a0a]/60 backdrop-blur-xl border border-white/10 rounded-xl p-4 lg:p-6;
+  }
+
+  .studio-input {
+    @apply w-full bg-[#0a0a0a]/50 border border-white/10 rounded-lg px-4 py-3 text-white font-mono text-sm focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all placeholder-gray-600;
+  }
+
+  .studio-button {
+    @apply px-4 py-3 bg-[#0a0a0a]/50 border border-white/10 rounded-lg text-white font-mono text-xs uppercase tracking-wider hover:border-cyan-500/50 hover:bg-white/5 transition-all;
+  }
+
+  .studio-button-primary {
+    @apply px-6 py-3 bg-cyan-500/10 border border-cyan-500/30 rounded-lg text-cyan-400 font-mono text-xs uppercase tracking-wider hover:bg-cyan-500/20 hover:border-cyan-500/50 transition-all;
+  }
+
+  .studio-button-primary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .studio-button-accent {
+    @apply px-4 py-3 bg-green-500/10 border border-green-500/30 rounded-lg text-green-400 font-mono text-xs uppercase tracking-wider hover:bg-green-500/20 hover:border-green-500/50 transition-all;
+  }
+
+  .studio-card {
+    @apply relative p-4 bg-white/5 backdrop-blur-xl border border-white/10 rounded-lg overflow-hidden transition-all duration-300 hover:border-cyan-500/30;
+  }
+
+  .studio-card-header-accent {
+    @apply absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-cyan-500 to-purple-500 opacity-70;
+  }
+
+  .studio-label {
+    @apply text-[10px] font-mono text-gray-500 uppercase tracking-wider;
+  }
+
+  .studio-value {
+    @apply text-xs font-mono text-white;
+  }
+
+  .studio-muted {
+    @apply text-xs font-mono text-gray-400;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+  .neon-green {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+  }
+
+  .neon-cyan {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+  }
+}
+
+/* Прецизионные фейдеры в стиле студийного железа */
+input[type="range"].studio-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-fader::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+input[type="range"].studio-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 10px;
+  border-radius: 3px;
+  background: currentColor;
+  margin-top: -5px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"].studio-fader::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].studio-fader:focus {
+  outline: none;
+}
+
+input[type="range"].studio-fader::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+}
+
+input[type="range"].studio-fader::-moz-range-thumb {
+  height: 14px;
+  width: 10px;
+  border-radius: 3px;
+  background: currentColor;
+  border: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+input[type="range"].studio-fader::-ms-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+input[type="range"].studio-fader::-ms-thumb {
+  height: 14px;
+  width: 10px;
+  border-radius: 3px;
+  background: currentColor;
+  border: none;
+}
